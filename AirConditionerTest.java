@@ -1,5 +1,7 @@
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class AirConditionerTest {
 
@@ -8,7 +10,7 @@ public class AirConditionerTest {
         AirConditioner ac = new AirConditioner();
         ac.turnOn();
         assertTrue(ac.isOn());
-    }
+}
 
     @Test
     public void turnOff() {
@@ -16,7 +18,7 @@ public class AirConditionerTest {
         ac.turnOn();
         ac.turnOff();
         assertFalse(ac.isOn());
-  }
+    }
 
     @Test
     public void increaseTemperature() {
@@ -33,7 +35,7 @@ public class AirConditionerTest {
         ac.increaseTemperature();
         ac.decreaseTemperature();
         assertEquals(16, ac.getTemperature());
- }
+}
 
     @Test
     public void temperatureNotAbove30() {
@@ -42,9 +44,9 @@ public class AirConditionerTest {
 
         for(int count = 0; count < 15; count++) {
             ac.increaseTemperature();
-      }
-        assertEquals(30, ac.getTemperature());
  }
+        assertEquals(30, ac.getTemperature());
+    }
 
     @Test
     public void temperatureNotBelow16() {
@@ -53,5 +55,5 @@ public class AirConditionerTest {
         ac.decreaseTemperature();
 
         assertEquals(16, ac.getTemperature());
-  }
+    }
 }
